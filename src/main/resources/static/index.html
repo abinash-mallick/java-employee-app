@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Employee Manager</title>
+</head>
+
+<body>
+
+<h1>Employee Manager</h1>
+
+<button onclick="loadEmployees()">Load Employees</button>
+
+<ul id="list"></ul>
+
+<script>
+
+function loadEmployees(){
+
+fetch("/employees")
+.then(res => res.json())
+.then(data => {
+
+let list=document.getElementById("list");
+list.innerHTML="";
+
+data.forEach(emp=>{
+let li=document.createElement("li");
+li.innerText=emp.name+" - "+emp.role;
+list.appendChild(li);
+})
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
